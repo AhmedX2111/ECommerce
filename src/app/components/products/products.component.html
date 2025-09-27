@@ -1,0 +1,60 @@
+<div class="products-container">
+  <div class="header">
+    <h1>Ecommerce Products</h1>
+    <div class="user-info" *ngIf="authService.currentUserValue">
+      Welcome, {{ authService.currentUserValue.userName }}!
+    </div>
+  </div>
+
+  <div class="filters">
+    <div class="search-box">
+      <input type="text" [(ngModel)]="searchTerm" 
+             (input)="onSearch()" placeholder="Search products..." 
+             class="form-control">
+    </div>
+    
+    <div class="category-filter">
+      <select [(ngModel)]="selectedCategory" (change)="onCategoryChange()" class="form-control">
+        <option value="">All Categories</option>
+        <option *ngFor="let category of categories" [value]="category">
+          {{ category }}
+        </option>
+      </select>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading" class="loading">Loading products...</div>
+
+  <div class="products-grid">
+    <div *ngFor="let product of filteredProducts" class="product-card">
+      <div class="product-image">
+        <img [src]="product.imagePath ? ('http://localhost:5100' + product.imagePath) : 'https://via.placeholder.com/200x150?text=No+Image'" 
+             [alt]="product.name">
+      </div>
+      
+      <div class="product-info">
+        <h3 class="product-name">{{ product.name }}</h3>
+        <span class="product-category">{{ product.category }}</span>
+        <span class="product-code">{{ product.productCode }}</span>
+        
+        <div class="pricing">
+          <span class="original-price" *ngIf="product.discountRate > 0">
+            ${{ product.price }}
+          </span>
+          <span class="final-price">${{ product.finalPrice | number:'1.2-2' }}</span>
+          <span class="discount" *ngIf="product.discountRate > 0">
+            {{ product.discountRate }}% OFF
+          </span>
+        </div>
+        
+        <div class="minimum-quantity">
+          Min. Qty: {{ product.minimumQuantity }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && filteredProducts.length === 0" class="no-products">
+    No products found.
+  </div>
+</div>

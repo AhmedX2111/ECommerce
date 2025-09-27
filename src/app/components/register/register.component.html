@@ -1,0 +1,47 @@
+<div class="register-container">
+  <div class="card">
+    <div class="card-header">
+      <h2>Register</h2>
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="onSubmit()" #registerForm="ngForm">
+        <div class="form-group">
+          <label for="userName">Username</label>
+          <!-- FIXED: Closed input tag properly -->
+          <input type="text" id="userName" name="userName" 
+                 [(ngModel)]="userData.userName" required
+                 class="form-control" placeholder="Choose username">
+        </div>
+
+        <div class="form-group">
+          <label for="emailAddress">Email</label>
+          <!-- FIXED: Closed input tag properly -->
+          <input type="email" id="emailAddress" name="emailAddress" 
+                 [(ngModel)]="userData.emailAddress" required
+                 class="form-control" placeholder="Enter email">
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <!-- FIXED: Closed input tag properly -->
+          <input type="password" id="password" name="password" 
+                 [(ngModel)]="userData.password" required
+                 class="form-control" placeholder="Choose password">
+        </div>
+
+        <div *ngIf="errorMessage" class="alert alert-danger">
+          {{ errorMessage }}
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" 
+                [disabled]="!registerForm.form.valid || isLoading">
+          {{ isLoading ? 'Registering...' : 'Register' }}
+        </button>
+
+        <div class="text-center mt-3">
+          <p>Already have an account? <a routerLink="/login">Login here</a></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
